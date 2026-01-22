@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+:root {
+  --brand-bg: #0a0a0a;
+  --brand-surface: #141414;
+  --brand-text-primary: #ffffff;
+  --brand-text-secondary: #ffffff; /* Crystal White */
+  --brand-accent: #fef08a; /* Lightened Yellow - Tailwind yellow-200 */
+  --brand-border: #262626;
+  --brand-shadow:
+    0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.25);
+  --crystal-white: #ffffff;
+}
+
+@theme {
+  --font-plus-jakarta: "Plus Jakarta Sans", sans-serif;
+  --font-inter: var(--font-inter);
+  --font-outfit: var(--font-outfit);
+
+  --color-brand-bg: var(--brand-bg);
+  --color-brand-surface: var(--brand-surface);
+  --color-brand-text-primary: var(--brand-text-primary);
+  --color-brand-text-secondary: var(--brand-text-secondary);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-border: var(--brand-border);
+
+  /* Compatibility aliases */
+  --color-brand-yellow: var(--brand-accent);
+  --color-brand-gray: var(--brand-text-secondary);
+  --color-brand-dark: var(--brand-text-primary);
+  --color-brand-accent-old: var(
+    --brand-surface
+  ); /* Map old brand-accent to surface */
+
+  --radius-brand: 48px;
+  --radius-brand-inner: 32px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-brand-bg);
+    color: var(--color-brand-text-primary);
+    font-family: var(--font-plus-jakarta), sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-plus-jakarta), sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--crystal-white);
+  }
+    
+  p, span, div, a, li {
+      color: var(--crystal-white);
+  }
+}
+
+@utility mesh-gradient {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(at 0% 0%, hsla(197, 100%, 82%, 0.5) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, hsla(140, 100%, 82%, 0.5) 0px, transparent 50%),
+    radial-gradient(
+      at 100% 100%,
+      hsla(50, 100%, 82%, 0.5) 0px,
+      transparent 50%
+    ),
+    radial-gradient(at 0% 100%, hsla(0, 0%, 100%, 0.5) 0px, transparent 50%);
+}
+
+@utility glassmorphism {
+  background: rgba(var(--brand-surface), 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--brand-border);
+}
+
+@utility shadow-premium {
+  box-shadow: var(--brand-shadow);
+}
+
+@utility hover-card-yellow {
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  &:hover {
+    background-color: var(--brand-accent);
+    color: #000000 !important;
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px -10px rgba(254, 240, 138, 0.3);
+
+    * {
+      color: #000000 !important;
+      border-color: #000000 !important;
+    }
+
+    h1, h2, h3, h4, h5, h6, p, span, div, a, li, svg {
+      color: #000000 !important;
+    }
+  }
+}
+
+@utility crystal-white {
+  color: var(--crystal-white) !important;
+}
